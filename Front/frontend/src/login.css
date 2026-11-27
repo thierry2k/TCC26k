@@ -1,0 +1,158 @@
+/* Estilo só da tela de login. Todas as classes começam com "wt-" para não mexer no resto do site. */
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Pirata+One&family=Pixelify+Sans:wght@500;600;700&display=swap');
+
+.wt-tela {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  /* Para trocar o fundo, troque o arquivo fundo-login.png na pasta src */
+  background: #0d1020 url('./fundo-login.png') center bottom / cover no-repeat;
+  font-family: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.wt-login {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wt-marca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  font-family: 'Pirata One', Georgia, serif;
+  font-weight: 400;
+  font-size: 3.1rem;
+  line-height: 1;
+  text-align: center;
+  color: #f0b73a;
+  text-shadow: 0 3px 0 #5a3a10;
+}
+.wt-espada {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  shape-rendering: crispEdges;
+}
+.wt-subtitulo {
+  margin: 0;
+  text-align: center;
+  color: #ead9ae;
+  text-shadow: 0 2px 0 #0d1020;
+}
+
+/* Cartão de pergaminho */
+.wt-pergaminho {
+  margin: 4px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #2a1c10;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.12), rgba(120, 80, 20, 0.1)),
+    #ead9ae;
+  box-shadow:
+    0 -4px 0 #5a3a22,
+    0 4px 0 #5a3a22,
+    -4px 0 0 #5a3a22,
+    4px 0 0 #5a3a22,
+    inset 0 0 0 3px #cdb57f;
+}
+.wt-pergaminho h2 {
+  margin: 0;
+  font-family: 'Pirata One', Georgia, serif;
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1;
+  color: #6b1f17;
+}
+.wt-pergaminho label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+}
+.wt-pergaminho input {
+  padding: 10px 12px;
+  background: #f7edd0;
+  border: 2px solid #8a6a3a;
+  border-radius: 0;
+  color: #2a1c10;
+  font: inherit;
+  min-width: 0;
+}
+.wt-pergaminho input:focus-visible {
+  outline: 3px solid #ff6b35;
+  outline-offset: 1px;
+}
+.wt-dica {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #5a4630;
+}
+.wt-erro {
+  margin: 0;
+  padding: 8px 12px;
+  color: #6b1410;
+  background: #f4cfc4;
+  border-left: 4px solid #b3322a;
+}
+
+.wt-botao {
+  margin: 3px;
+  padding: 10px 18px;
+  border: none;
+  cursor: pointer;
+  background: #b3322a;
+  color: #fff;
+  font-family: 'Pixelify Sans', 'Courier New', monospace;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow:
+    inset -3px -3px 0 #7d1f1a,
+    inset 3px 3px 0 #d9524a,
+    0 -3px 0 #2a1c10,
+    0 3px 0 #2a1c10,
+    -3px 0 0 #2a1c10,
+    3px 0 0 #2a1c10;
+}
+.wt-botao:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+.wt-botao:active:not(:disabled) {
+  transform: translateY(2px);
+}
+.wt-botao:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.wt-botao:focus-visible,
+.wt-link:focus-visible {
+  outline: 3px solid #ff6b35;
+  outline-offset: 3px;
+}
+.wt-link {
+  align-self: center;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #5a3a22;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.wt-link:hover {
+  color: #2a1c10;
+}
+
+@media (max-width: 640px) {
+  .wt-marca {
+    font-size: 2.4rem;
+  }
+}

@@ -1,5 +1,8 @@
 import { useState } from 'react'
 import { cadastrar, entrar, salvarSessao } from '../api.js'
+import { NOME } from '../marca.js'
+import EspadaLogo from '../components/EspadaLogo.jsx'
+import '../login.css'
 
 export default function Login({ onEntrar }) {
   const [modo, setModo] = useState('entrar') // 'entrar' ou 'cadastrar'
@@ -33,50 +36,53 @@ export default function Login({ onEntrar }) {
   }
 
   return (
-    <main className="login">
-      <h1 className="marca">
-        Task<span>Quest</span>
-      </h1>
-      <p className="subtitulo">Conclua tarefas, ganhe XP e leve o aventureiro até o castelo.</p>
+    <div className="wt-tela">
+      <main className="wt-login">
+        <h1 className="wt-marca">
+          <EspadaLogo />
+          {NOME}
+        </h1>
+        <p className="wt-subtitulo">Conclua tarefas, ganhe XP e leve o aventureiro até o castelo.</p>
 
-      <form className="painel formulario" onSubmit={enviar}>
-        <h2>{cadastrando ? 'Criar conta' : 'Entrar'}</h2>
+        <form className="wt-pergaminho" onSubmit={enviar}>
+          <h2>{cadastrando ? 'Criar conta' : 'Entrar'}</h2>
 
-        {cadastrando && (
+          {cadastrando && (
+            <label>
+              Nome
+              <input value={nome} onChange={(e) => setNome(e.target.value)} required maxLength={100} />
+            </label>
+          )}
+
           <label>
-            Nome
-            <input value={nome} onChange={(e) => setNome(e.target.value)} required maxLength={100} />
+            E-mail
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </label>
-        )}
 
-        <label>
-          E-mail
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        </label>
+          <label>
+            Senha
+            <input type="password" value={senha} onChange={(e) => setSenha(e.target.value)} required />
+          </label>
 
-        <label>
-          Senha
-          <input type="password" value={senha} onChange={(e) => setSenha(e.target.value)} required />
-        </label>
+          {cadastrando && (
+            <p className="wt-dica">Use 8 ou mais caracteres, com uma maiúscula, um número e um símbolo.</p>
+          )}
 
-        {cadastrando && (
-          <p className="dica">Use 8 ou mais caracteres, com uma maiúscula, um número e um símbolo.</p>
-        )}
+          {erro && (
+            <p className="wt-erro" role="alert">
+              {erro}
+            </p>
+          )}
 
-        {erro && (
-          <p className="erro" role="alert">
-            {erro}
-          </p>
-        )}
+          <button className="wt-botao" type="submit" disabled={carregando}>
+            {carregando ? 'Aguarde...' : cadastrando ? 'Criar conta e entrar' : 'Entrar'}
+          </button>
 
-        <button className="botao" type="submit" disabled={carregando}>
-          {carregando ? 'Aguarde...' : cadastrando ? 'Criar conta e entrar' : 'Entrar'}
-        </button>
-
-        <button className="link" type="button" onClick={trocarModo}>
-          {cadastrando ? 'Já tenho conta' : 'Ainda não tenho conta'}
-        </button>
-      </form>
-    </main>
+          <button className="wt-link" type="button" onClick={trocarModo}>
+            {cadastrando ? 'Já tenho conta' : 'Ainda não tenho conta'}
+          </button>
+        </form>
+      </main>
+    </div>
   )
 }

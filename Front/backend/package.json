@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "dependencies": {
-    "@neondatabase/serverless": "^1.2.0",
+    "@neondatabase/serverless": "^1.2.1",
     "accepts": "^2.0.0",
     "ajv": "^8.20.0",
     "ajv-draft-04": "^1.0.0",
@@ -28,7 +28,6 @@
     "depd": "^2.0.0",
     "doctrine": "^3.0.0",
     "dotenv": "^18.0.10",
-    "drizzle-kit": "^1.0.0-rc.4",
     "drizzle-orm": "^0.45.4",
     "dunder-proto": "^1.0.1",
     "ecdsa-sig-formatter": "^1.0.11",
@@ -135,5 +134,8 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "drizzle-kit": "^0.31.11"
+  }
 }

@@ -6,8 +6,6 @@ import { autenticar } from '../middlewares/auth.middleware.js'
 
 const router = Router()
 
-
-
 // LISTAR TAREFAS
 router.get('/', autenticar, async (req, res) => {
   try {
@@ -35,7 +33,10 @@ router.post('/', autenticar, async (req, res) => {
     let prazoFormatado = null
 
     if (prazo) {
-      prazoFormatado = new Date(`$DIL1T00:00:00.000Z`)
+      const texto = String(prazo)
+      prazoFormatado = new Date(
+        texto.length === 10 ? `${texto}T00:00:00.000Z` : texto
+      )
 
       if (Number.isNaN(prazoFormatado.getTime())) {
         return res.status(400).json({ erro: 'Prazo inválido.' })

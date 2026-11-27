@@ -1,5 +1,5 @@
 // Tudo que fala com o backend fica neste arquivo.
-const BASE = '/api.'
+const BASE = '/api'
 const CHAVE_TOKEN = 'taskquest-token'
 const CHAVE_USUARIO = 'taskquest-usuario'
 
@@ -91,4 +91,7 @@ export function atualizarTarefa(id, dados) {
 
 export function excluirTarefa(id) {
   return pedir(`/tarefas/${id}`, { metodo: 'DELETE' })
+}
+export function listarRanking() {
+  return pedir('/ranking')
 }

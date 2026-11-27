@@ -29,6 +29,8 @@ app.use(loggerAuditoria)
 app.use(express.json())
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerJSDoc(swaggerOptions)))
 
+console.log('REGISTRANDO ROTAS DE TAREFAS')
+
 app.use('/usuarios', usuariosRouter)
 app.use('/tarefas', tarefasRouter)
 

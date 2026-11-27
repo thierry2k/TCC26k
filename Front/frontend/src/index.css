@@ -1,58 +1,49 @@
-@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Pixelify+Sans:wght@500;600;700&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Pixelify+Sans:wght@500;600;700&family=UnifrakturCook:wght@700&display=swap');
+
+/* ========================================
+   PALETA WARRIOR TASKS
+======================================== */
 
 :root {
-  --fundo: #eef3ef;
-  --superficie: #ffffff;
-  --texto: #17262b;
-  --suave: #55666b;
-  --linha: #d3ddd6;
-  --ceu-topo: #cfe6ee;
-  --ceu-base: #eaf4ef;
-  --colina-longe: #a9cdb4;
-  --colina-perto: #7fb48c;
-  --chao: #cfa86b;
-  --chao-borda: #b88f52;
-  --destaque: #d9482b;
-  --destaque-texto: #b03a21;
-  --destaque-suave: #fbe6e0;
-  --bom: #2f7d4f;
+  --fundo: #10132b;
+  --superficie: #f8f5eb;
+  --texto: #17203b;
+  --suave: #64708a;
+  --linha: #d8c99e;
+
+  --ceu-topo: #11142e;
+  --ceu-base: #29204c;
+  --colina-longe: #252b52;
+  --colina-perto: #35345f;
+
+  --chao: #3b302d;
+  --chao-borda: #d5a53d;
+
+  --destaque: #e9ae32;
+  --destaque-texto: #a56b0d;
+  --destaque-suave: #f8edcf;
+
+  --bom: #397b55;
   --bom-suave: #dcefe3;
-  --chapeu: #d9482b;
+
+  --chapeu: #bbbbbb;
   --tunica: #2d5f8a;
   --pele: #f1c69b;
   --mochila: #8a5a2b;
-  --tinta: #17262b;
+
+  --tinta: #17203b;
+
   --fonte-titulo: 'Pixelify Sans', 'Courier New', monospace;
-  --fonte-corpo: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-marca: 'UnifrakturCook', Georgia, serif;
+  --fonte-corpo: 'Hanken Grotesk', system-ui, sans-serif;
+
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fundo: #10181b;
-    --superficie: #172226;
-    --texto: #e6efea;
-    --suave: #93a5a8;
-    --linha: #2a3a3e;
-    --ceu-topo: #0c2330;
-    --ceu-base: #1b3a44;
-    --colina-longe: #24473f;
-    --colina-perto: #2c5a47;
-    --chao: #7a5e34;
-    --chao-borda: #5e4726;
-    --destaque: #ff7a57;
-    --destaque-texto: #ff8c6c;
-    --destaque-suave: #3a2620;
-    --bom: #6cc495;
-    --bom-suave: #1f3329;
-    --chapeu: #ff7a57;
-    --tunica: #6fa8d6;
-    --pele: #e8b98c;
-    --mochila: #b07a40;
-    --tinta: #e6efea;
-    color-scheme: dark;
-  }
-}
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
 
 * {
   box-sizing: border-box;
@@ -60,7 +51,30 @@
 
 body {
   margin: 0;
-  background: var(--fundo);
+  min-height: 100vh;
+
+  background:
+    radial-gradient(2px 2px at 10% 20%, #ffffff 50%, transparent 100%),
+    radial-gradient(2px 2px at 80% 15%, #e8c879 50%, transparent 100%),
+    radial-gradient(1px 1px at 45% 55%, #ffffff 50%, transparent 100%),
+    radial-gradient(2px 2px at 90% 75%, #ffffff 50%, transparent 100%),
+    radial-gradient(1px 1px at 25% 85%, #e8c879 50%, transparent 100%),
+    radial-gradient(ellipse at 50% 0%, #34315f 0%, transparent 65%),
+    radial-gradient(circle at 10% 80%, #242747 0%, transparent 35%),
+    linear-gradient(160deg, #10132b, #191b38 55%, #101326);
+
+  background-size:
+    250px 220px,
+    310px 270px,
+    190px 200px,
+    280px 240px,
+    220px 260px,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+
+  background-attachment: fixed;
+
   color: var(--texto);
   font-family: var(--fonte-corpo);
   font-size: 15px;
@@ -85,78 +99,44 @@ select {
   outline-offset: 2px;
 }
 
-/* Marca */
+/* ========================================
+   MARCA
+======================================== */
+
 .marca {
-  font-family: var(--fonte-titulo);
+  font-family: var(--fonte-marca);
   font-weight: 700;
-  font-size: 1.7rem;
-  letter-spacing: 0.01em;
+  font-size: 2.1rem;
+  letter-spacing: 0.02em;
+  color: #edb638;
+  text-shadow: 2px 3px 0 #754b13;
 }
+
 .marca span {
-  color: var(--destaque);
+  color: #f5cf73;
 }
 
-/* Botões e campos */
-.botao {
-  background: var(--texto);
-  color: var(--fundo);
-  border: none;
-  padding: 10px 18px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.botao:hover:not(:disabled) {
-  background: var(--destaque);
-  color: #fff;
-}
-.botao:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
-.link {
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--suave);
-  text-decoration: underline;
-  cursor: pointer;
-}
-.link:hover {
-  color: var(--texto);
-}
-input,
-select {
-  background: var(--fundo);
-  border: 1px solid var(--linha);
-  padding: 10px 12px;
-  border-radius: 0;
-  min-width: 0;
-}
-.erro {
-  color: var(--destaque-texto);
-  background: var(--destaque-suave);
-  padding: 8px 12px;
-}
-.dica {
-  color: var(--suave);
-  font-size: 0.85rem;
-}
+/* ========================================
+   LOGIN
+======================================== */
 
-.painel {
-  background: var(--superficie);
-  border: 1px solid var(--linha);
-  padding: 18px;
+.tela-login {
+  min-height: 100vh;
+  background: url('./fundo-login.png') center / cover no-repeat;
   display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.painel h2 {
-  font-family: var(--fonte-titulo);
-  font-weight: 600;
-  font-size: 1.2rem;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Login */
+.tela-login .marca,
+.tela-login .subtitulo {
+  color: #ece4cf;
+}
+
+.tela-login .marca span {
+  color: #ffcf65;
+}
+
 .login {
   max-width: 420px;
   margin: 0 auto;
@@ -166,10 +146,12 @@ select {
   flex-direction: column;
   gap: 12px;
 }
+
 .subtitulo {
   color: var(--suave);
   margin-bottom: 8px;
 }
+
 .formulario label {
   display: flex;
   flex-direction: column;
@@ -177,7 +159,88 @@ select {
   font-weight: 500;
 }
 
-/* Página de tarefas */
+/* ========================================
+   BOTÕES E CAMPOS
+======================================== */
+
+.botao {
+  background: #202747;
+  color: #f5d68c;
+  border: 1px solid #bd923b;
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.botao:hover:not(:disabled) {
+  background: #b78325;
+  color: #fff;
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--suave);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link:hover {
+  color: var(--destaque-texto);
+}
+
+input,
+select {
+  background: #fffdf7;
+  border: 1px solid var(--linha);
+  padding: 10px 12px;
+  border-radius: 3px;
+  min-width: 0;
+}
+
+.erro {
+  color: var(--destaque-texto);
+  background: var(--destaque-suave);
+  padding: 8px 12px;
+}
+
+.dica {
+  color: var(--suave);
+  font-size: 0.85rem;
+}
+
+/* ========================================
+   PAINÉIS
+======================================== */
+
+.painel {
+  background: var(--superficie);
+  border: 1px solid #d8c18a;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+}
+
+.painel h2 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #202747;
+}
+
+/* ========================================
+   PÁGINA DE TAREFAS
+======================================== */
+
 .pagina {
   max-width: 860px;
   margin: 0 auto;
@@ -187,6 +250,7 @@ select {
   flex-direction: column;
   gap: 20px;
 }
+
 .topo {
   display: flex;
   align-items: baseline;
@@ -194,24 +258,30 @@ select {
   gap: 12px;
   flex-wrap: wrap;
 }
+
 .usuario {
   display: flex;
   align-items: baseline;
   gap: 12px;
-  color: var(--suave);
+  color: #e5dfce;
 }
 
-/* Trilha */
+/* ========================================
+   TRILHA
+======================================== */
+
 .cena-externa {
   position: relative;
 }
+
 .cena {
   position: relative;
   height: 210px;
-  border: 2px solid var(--texto);
+  border: 2px solid var(--destaque);
   background: linear-gradient(var(--ceu-topo), var(--ceu-base));
   overflow: hidden;
 }
+
 .colinas {
   position: absolute;
   left: 0;
@@ -220,6 +290,7 @@ select {
   height: 120px;
   display: block;
 }
+
 .chao {
   position: absolute;
   left: 0;
@@ -229,6 +300,7 @@ select {
   background: var(--chao);
   border-top: 4px solid var(--chao-borda);
 }
+
 .trilha {
   position: absolute;
   left: 40px;
@@ -236,12 +308,14 @@ select {
   top: 0;
   bottom: 0;
 }
+
 .marco {
   position: absolute;
   bottom: 42px;
   width: 0;
   height: 0;
 }
+
 .poste {
   position: absolute;
   left: -1px;
@@ -251,6 +325,7 @@ select {
   background: var(--suave);
   opacity: 0.7;
 }
+
 .bandeira {
   position: absolute;
   left: 2px;
@@ -260,14 +335,17 @@ select {
   background: var(--suave);
   opacity: 0.7;
 }
+
 .marco.alcancado .poste {
-  background: var(--texto);
+  background: var(--destaque);
   opacity: 1;
 }
+
 .marco.alcancado .bandeira {
   background: var(--destaque);
   opacity: 1;
 }
+
 .nome-marco {
   position: absolute;
   top: 18px;
@@ -280,6 +358,7 @@ select {
   font-size: 0.82rem;
   line-height: 1.1;
 }
+
 .nome-marco small {
   display: block;
   font-family: var(--fonte-corpo);
@@ -288,6 +367,7 @@ select {
   opacity: 0.8;
   margin-top: 2px;
 }
+
 .heroi {
   position: absolute;
   bottom: 38px;
@@ -296,69 +376,90 @@ select {
   transform: translateX(-50%);
   transition: left 1.1s cubic-bezier(0.45, 0.05, 0.25, 1);
 }
+
 .heroi svg {
   width: 100%;
   height: 100%;
   display: block;
   shape-rendering: crispEdges;
 }
+
 .perna-b {
   display: none;
 }
+
 .heroi.andando svg {
   animation: balanco 0.28s steps(2) infinite;
 }
+
 .heroi.andando .perna-a {
   animation: passo-a 0.28s steps(1) infinite;
 }
+
 .heroi.andando .perna-b {
   display: inline;
   animation: passo-b 0.28s steps(1) infinite;
 }
+
+/* ========================================
+   ANIMAÇÕES DA TRILHA
+======================================== */
+
 @keyframes balanco {
   0% { transform: translateY(0); }
   50% { transform: translateY(-3px); }
   100% { transform: translateY(0); }
 }
+
 @keyframes passo-a {
   0% { opacity: 1; }
   50% { opacity: 0; }
   100% { opacity: 1; }
 }
+
 @keyframes passo-b {
   0% { opacity: 0; }
   50% { opacity: 1; }
   100% { opacity: 0; }
 }
+
 .aviso-nivel {
   position: absolute;
   top: 12px;
   left: 50%;
   transform: translateX(-50%);
-  background: var(--texto);
-  color: var(--fundo);
+  background: #202747;
+  color: #f5d68c;
   font-family: var(--fonte-titulo);
   font-weight: 600;
   padding: 4px 14px;
   white-space: nowrap;
+  border: 1px solid var(--destaque);
 }
 
-/* Estatísticas */
+/* ========================================
+   ESTATÍSTICAS
+======================================== */
+
 .estatisticas {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr;
   gap: 12px;
 }
+
 .estatistica {
   background: var(--superficie);
-  border: 1px solid var(--linha);
+  border: 1px solid #d8c18a;
   padding: 12px 14px;
   min-width: 0;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
 }
+
 .rotulo {
   font-size: 0.78rem;
   color: var(--suave);
 }
+
 .valor {
   font-family: var(--fonte-titulo);
   font-weight: 700;
@@ -366,61 +467,79 @@ select {
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
 }
+
 .barra {
   height: 12px;
   border: 2px solid var(--texto);
   background: var(--fundo);
   margin-top: 8px;
 }
+
 .barra i {
   display: block;
   height: 100%;
   background: var(--destaque);
   transition: width 0.8s ease;
 }
+
 .nota {
   margin-top: 6px;
   font-size: 0.8rem;
   color: var(--suave);
 }
 
-/* Formulário e lista de tarefas */
+/* ========================================
+   FORMULÁRIO E LISTA DE TAREFAS
+======================================== */
+
 .adicionar {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
+
 .adicionar input[type='text'] {
   flex: 1 1 200px;
 }
+
 .abas {
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
 }
+
 .aba {
-  background: none;
+  background: #fffdf7;
   border: 1px solid var(--linha);
   padding: 5px 12px;
   cursor: pointer;
   font-weight: 500;
   color: var(--suave);
+  transition: 0.2s;
 }
+
+.aba:hover {
+  border-color: var(--destaque);
+}
+
 .aba[aria-pressed='true'] {
-  background: var(--texto);
-  color: var(--fundo);
-  border-color: var(--texto);
+  background: #202747;
+  color: #f5d68c;
+  border-color: #bd923b;
 }
+
 .vazio {
   padding: 24px 0;
   text-align: center;
   color: var(--suave);
 }
+
 .lista {
   list-style: none;
   margin: 0;
   padding: 0;
 }
+
 .item {
   display: flex;
   align-items: flex-start;
@@ -428,9 +547,11 @@ select {
   padding: 12px 0;
   border-top: 1px solid var(--linha);
 }
+
 .item:first-child {
   border-top: none;
 }
+
 .caixa {
   flex: none;
   width: 24px;
@@ -444,22 +565,27 @@ select {
   padding: 0;
   font-size: 0.85rem;
 }
+
 .caixa[aria-checked='true'] {
   background: var(--bom);
   border-color: var(--bom);
   color: #fff;
 }
+
 .corpo {
   flex: 1;
   min-width: 0;
 }
+
 .titulo {
   overflow-wrap: anywhere;
 }
+
 .titulo.feita {
   text-decoration: line-through;
   color: var(--suave);
 }
+
 .meta {
   display: flex;
   gap: 8px;
@@ -469,6 +595,7 @@ select {
   font-size: 0.8rem;
   color: var(--suave);
 }
+
 .xp {
   font-family: var(--fonte-titulo);
   font-weight: 600;
@@ -476,21 +603,26 @@ select {
   padding: 0 7px;
   border: 1px solid currentColor;
 }
+
 .xp.alta {
   color: var(--destaque-texto);
   background: var(--destaque-suave);
 }
+
 .xp.media {
   color: var(--bom);
   background: var(--bom-suave);
 }
+
 .xp.baixa {
   color: var(--suave);
 }
+
 .atrasada {
   color: var(--destaque-texto);
   font-weight: 600;
 }
+
 .remover {
   flex: none;
   background: none;
@@ -500,29 +632,336 @@ select {
   font-size: 1.05rem;
   padding: 2px 8px;
 }
+
 .remover:hover {
   color: var(--destaque-texto);
 }
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
 
 @media (max-width: 560px) {
   .estatisticas {
     grid-template-columns: 1fr 1fr;
   }
+
   .estatistica.nivel {
     grid-column: 1 / -1;
   }
+
+  .pagina {
+    padding-inline: 12px;
+  }
+
+  .marca {
+    font-size: 1.8rem;
+  }
+
+  .adicionar {
+    flex-direction: column;
+  }
+
+  .adicionar input,
+  .adicionar select,
+  .adicionar button {
+    width: 100%;
+  }
 }
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .heroi {
     transition: none;
   }
+
   .heroi.andando svg,
   .heroi.andando .perna-a,
   .heroi.andando .perna-b {
     animation: none;
   }
+
   .barra i {
     transition: none;
+  }
+}
+
+/* ========================================
+   WARRIOR TASKS - PAINEL RPG ESCURO
+======================================== */
+
+/* Cards de estatísticas */
+.estatistica {
+  background: linear-gradient(145deg, #252b50, #1a203e);
+  border: 1px solid #74613c;
+  border-radius: 7px;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.25);
+}
+
+.rotulo {
+  color: #c6b994;
+}
+
+.valor {
+  color: #f2c65d;
+}
+
+.nota {
+  color: #c0bad0;
+}
+
+/* Painel principal de tarefas */
+.painel {
+  background: linear-gradient(145deg, #222747, #181d38);
+  border: 1px solid #8c713b;
+  border-radius: 8px;
+  color: #eee5d0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.painel h2 {
+  color: #f0ca76;
+}
+
+/* Campos de preenchimento */
+.painel input,
+.painel select {
+  background: #111831;
+  color: #f2ead8;
+  border: 1px solid #665b49;
+  border-radius: 5px;
+}
+
+.painel input::placeholder {
+  color: #9295aa;
+}
+
+.painel input:focus,
+.painel select:focus {
+  border-color: #e5b64e;
+  outline: 2px solid rgba(229, 182, 78, 0.2);
+}
+
+/* Botão adicionar */
+.painel .botao {
+  background: linear-gradient(145deg, #c18b2e, #91621d);
+  color: #fff7e4;
+  border: 1px solid #e5bd66;
+  border-radius: 5px;
+}
+
+.painel .botao:hover:not(:disabled) {
+  background: #e0ad42;
+  color: #171a32;
+}
+
+/* Abas */
+.aba {
+  background: #171d38;
+  color: #d5c9a9;
+  border: 1px solid #514e55;
+  border-radius: 4px;
+}
+
+.aba:hover {
+  background: #303858;
+  color: #fff0c9;
+}
+
+.aba[aria-pressed='true'] {
+  background: #a97825;
+  color: #fff7e4;
+  border-color: #e3b74e;
+}
+
+/* Lista de tarefas */
+.item {
+  border-color: #414563;
+}
+
+.corpo {
+  color: #eee5d0;
+}
+
+.titulo {
+  color: #f0e7d4;
+}
+
+.titulo.feita {
+  color: #9998aa;
+}
+
+.meta {
+  color: #b8b5c5;
+}
+
+/* Caixa de conclusão */
+.caixa {
+  background: #111831;
+  border: 2px solid #b38a3c;
+  border-radius: 4px;
+  color: #fff;
+}
+
+.caixa[aria-checked='true'] {
+  background: #397b55;
+  border-color: #70bd87;
+}
+
+/* XP das tarefas */
+.xp.alta {
+  color: #ffad9b;
+  background: #482b3b;
+}
+
+.xp.media {
+  color: #f2ca69;
+  background: #42391f;
+}
+
+.xp.baixa {
+  color: #b6c9e8;
+  background: #273653;
+}
+
+/* Mensagem quando não existem tarefas */
+.vazio {
+  color: #b8b5c5;
+}
+
+/* Botão de remover */
+.remover {
+  color: #c2a9a1;
+}
+
+.remover:hover {
+  color: #ff8b7e;
+}
+
+/* Barra de XP */
+.barra {
+  background: #111831;
+  border-color: #b38a3c;
+  border-radius: 4px;
+}
+
+.barra i {
+  background: linear-gradient(90deg, #b17b23, #f4cc65);
+}
+
+/* Mensagens */
+.dica {
+  color: #c1bdd0;
+}
+
+.music-player {
+  position: fixed;
+  top: 20px;   /* Distância do topo */
+  left: 20px;  /* Distância da esquerda */
+  z-index: 1000;
+}
+.music-button {
+  background-color: #161d2b;       /* Mesma cor dos cards e do fundo */
+  color: #e5a93c;                  /* Dourado igual ao título e botões */
+  border: 1px solid #4a3f28;       /* Borda sutil igual à dos cards */
+}
+
+.music-button:hover {
+  background-color: #1f283b;
+  border-color: #e5a93c;           /* Destaca o dourado ao passar o mouse */
+}
+ /* PLACAR GLOBAL */
+.ranking-flutuante {
+  position: fixed;
+  top: 85px;         /* Fica embaixo do botão de áudio */
+  left: 20px;        /* Encostado na esquerda */
+  width: 220px;      /* Largura estreita para ficar em formato de retângulo em pé */
+  min-height: 260px; /* Altura mínima para manter o formato vertical elegante */
+  max-height: 400px;
+  background-color: #161d2b;
+  border: 1px solid #4a3f28;
+  border-radius: 10px;
+  padding: 16px;
+  z-index: 999;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.ranking-flutuante h3 {
+  color: #e5a93c;
+  font-size: 0.9rem;
+  margin: 0 0 12px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #2a3449;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.ranking-vazio {
+  font-size: 0.8rem;
+  color: #8b9bb4;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.ranking-lista-mini {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.ranking-item-mini {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #111722;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #222b3d;
+  font-size: 0.82rem;
+}
+
+.ranking-item-mini.voce {
+  border-color: #e5a93c;
+  background-color: #1b2232;
+}
+
+.ranking-pos-mini {
+  min-width: 24px;
+  font-weight: bold;
+  color: #e5a93c;
+}
+
+.ranking-nome-mini {
+  flex: 1;
+  color: #ffffff;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0 6px;
+}
+
+.ranking-xp-mini {
+  color: #e5a93c;
+  font-weight: bold;
+  font-size: 0.78rem;
+}
+
+/* Em telas menores, encaixa abaixo das tarefas para não cobrir a trilha */
+@media (max-width: 1180px) {
+  .ranking-flutuante {
+    position: static;
+    width: 100%;
+    min-height: auto;
+    margin-top: 20px;
   }
 }

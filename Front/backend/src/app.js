@@ -5,6 +5,8 @@ import swaggerUi from 'swagger-ui-express'
 import usuariosRouter from './routes/usuarios.routes.js'
 import tarefasRouter from './routes/atividades.routes.js'
 import authRouter from './routes/auth.routes.js'
+import rankingRouter from './routes/ranking.routes.js' // <--- NOVO
+
 const swaggerOptions = {
   swaggerDefinition: {
     openapi: '3.0.0',
@@ -31,7 +33,8 @@ app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerJSDoc(swaggerOptions)))
 
 app.use('/usuarios', usuariosRouter)
 app.use('/tarefas', tarefasRouter)
-
 app.use('/login', authRouter)
+app.use('/ranking', rankingRouter) // <--- NOVO
+
 
 app.listen(3000, () => console.log('Servidor rodando na porta 3000'))

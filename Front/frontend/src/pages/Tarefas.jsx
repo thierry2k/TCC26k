@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Trilha from '../components/Trilha.jsx'
-import { atualizarTarefa, criarTarefa, excluirTarefa, listarTarefas } from '../api.js'
+import { atualizarTarefa, criarTarefa, excluirTarefa, listarTarefas, listarRanking } from '../api.js'
+import MusicPlayer from '../components/MusicPlayer.jsx'
 
 const XP_POR_PRIORIDADE = { baixa: 10, media: 20, alta: 30 }
 const NOME_PRIORIDADE = { baixa: 'Baixa', media: 'Média', alta: 'Alta' }
@@ -17,6 +18,7 @@ function estaAtrasada(tarefa) {
 
 export default function Tarefas({ usuario, onSair }) {
   const [tarefas, setTarefas] = useState([])
+  const [ranking, setRanking] = useState([])
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
   const [filtro, setFiltro] = useState('pendentes')
@@ -65,6 +67,17 @@ export default function Tarefas({ usuario, onSair }) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // Carrega o placar global e atualiza sempre que o XP mudar
+  useEffect(() => {
+    let ativo = true
+    listarRanking()
+      .then((lista) => ativo && setRanking(lista))
+      .catch((e) => console.error('Erro ao carregar placar global:', e))
+    return () => {
+      ativo = false
+    }
+  }, [xp])
 
   async function adicionar(evento) {
     evento.preventDefault()
@@ -121,26 +134,58 @@ export default function Tarefas({ usuario, onSair }) {
     <main className="pagina">
       <header className="topo">
         <h1 className="marca">
-          Task<span>Quest</span>
+          <span>Warrior's Tasks</span>
         </h1>
         <div className="usuario">
           <span>{usuario.nome}</span>
+
+          <MusicPlayer />
+
           <button className="link" onClick={onSair}>
             Sair
           </button>
         </div>
       </header>
 
+      <aside className="ranking-flutuante" aria-labelledby="titulo-ranking">
+        <h3 id="titulo-ranking">🏆 Placar Global</h3>
+
+        {ranking.length === 0 ? (
+          <p className="ranking-vazio">Nenhum jogador ainda.</p>
+        ) : (
+          <ul className="ranking-lista-mini">
+            {ranking.map((jogador, index) => (
+              <li
+                key={jogador.id}
+                className={`ranking-item-mini ${jogador.id === usuario.id ? 'voce' : ''}`}
+              >
+                <span className="ranking-pos-mini">
+                  {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}º`}
+                </span>
+                <span className="ranking-nome-mini">{jogador.nome}</span>
+                <span className="ranking-xp-mini">{jogador.xp} XP</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </aside>
+
       <div className="cena-externa">
-        <Trilha xp={xp} />
-        {aviso && <div className="aviso-nivel">{aviso}</div>}
+        <Trilha key={carregando ? 'carregando' : 'pronto'} xp={xp} />
       </div>
 
       <section className="estatisticas" aria-label="Seu progresso">
         <div className="estatistica nivel">
           <p className="rotulo">Nível</p>
           <p className="valor">{nivel}</p>
-          <div className="barra" role="progressbar" aria-label="Progresso para o próximo nível" aria-valuemin={0} aria-valuemax={100} aria-valuenow={dentroDoNivel}>
+          <div
+            className="barra"
+            role="progressbar"
+            aria-label="Progresso para o próximo nível"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={dentroDoNivel}
+          >
             <i style={{ width: `${dentroDoNivel}%` }} />
           </div>
           <p className="nota">{dentroDoNivel} de 100 XP para o nível {nivel + 1}</p>

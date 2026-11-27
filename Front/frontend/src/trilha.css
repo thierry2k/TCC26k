@@ -1,0 +1,275 @@
+/* Estilo só da trilha com monstros. Todas as classes começam com "wt-" para não mexer no resto do site. */
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Pixelify+Sans:wght@500;600;700&display=swap');
+
+.wt-cena {
+  --wt-px: 4px; /* tamanho de cada quadradinho dos desenhos */
+  --wt-castelo: #0c0f24;
+  --wt-janela: #ffb02e;
+  --wt-colina-longe: #1a2145;
+  --wt-colina-perto: #232b58;
+  --wt-chao: #3a2f2a;
+  --wt-chao-grama: #3f6b3a;
+  --wt-pedra-claro: #4a5388;
+  --wt-ouro: #f0b73a;
+  --wt-ouro-escuro: #b57c16;
+  --wt-pergaminho: #ead9ae;
+  --wt-suave: #a3a2c2;
+  --wt-fonte-pixel: 'Pixelify Sans', 'Courier New', monospace;
+  --wt-fonte-corpo: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.wt-estrelas {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 90px 70px, #cfd8ff, transparent),
+    radial-gradient(2px 2px at 150px 20px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 210px 95px, #ffe9a0, transparent),
+    radial-gradient(1.5px 1.5px at 60px 115px, #fff, transparent),
+    radial-gradient(2px 2px at 190px 50px, #cfd8ff, transparent);
+  background-size: 240px 140px;
+  animation: wt-cintilar 3.5s steps(2) infinite alternate;
+}
+.wt-lua {
+  position: absolute;
+  top: 18px;
+  left: 14%;
+  width: 34px;
+  height: 34px;
+  background: #f3ecd0;
+  box-shadow:
+    inset -8px -6px 0 #d8cfa6,
+    0 0 0 4px rgba(243, 236, 208, 0.12),
+    0 0 40px 8px rgba(243, 236, 208, 0.18);
+  clip-path: polygon(
+    30% 0, 70% 0, 70% 15%, 85% 15%, 85% 30%, 100% 30%, 100% 70%, 85% 70%, 85% 85%, 70% 85%, 70% 100%, 30% 100%, 30% 85%, 15% 85%, 15% 70%, 0 70%, 0 30%, 15% 30%, 15% 15%, 30% 15%
+  );
+}
+
+/* ---------- Trilha ---------- */
+.wt-cena-externa {
+  position: relative;
+}
+.wt-cena {
+  position: relative;
+  height: 270px;
+  margin: 3px;
+  overflow: hidden;
+  background: linear-gradient(#090c22 0%, #221c4a 55%, #6b3350 100%);
+  box-shadow:
+    0 -3px 0 var(--wt-pedra-claro),
+    0 3px 0 var(--wt-pedra-claro),
+    -3px 0 0 var(--wt-pedra-claro),
+    3px 0 0 var(--wt-pedra-claro);
+}
+.wt-castelo {
+  position: absolute;
+  right: 6px;
+  bottom: 48px;
+  width: 170px;
+  height: auto;
+  display: block;
+  opacity: 0.95;
+}
+.wt-colinas {
+  position: absolute;
+  left: 0;
+  bottom: 40px;
+  width: 100%;
+  height: 120px;
+  display: block;
+  opacity: 0.85;
+}
+.wt-chao {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 56px;
+  background: var(--wt-chao);
+  border-top: 6px solid var(--wt-chao-grama);
+  box-shadow: inset 0 4px 0 #2f5a2e;
+}
+.wt-trilha {
+  position: absolute;
+  left: 52px;
+  right: 120px;
+  top: 0;
+  bottom: 0;
+}
+.wt-marco {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+}
+.wt-nome-marco {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  text-align: center;
+  font-family: var(--wt-fonte-pixel);
+  font-weight: 600;
+  font-size: 0.82rem;
+  line-height: 1.1;
+  color: var(--wt-suave);
+}
+.wt-nome-marco small {
+  display: block;
+  font-family: var(--wt-fonte-corpo);
+  font-weight: 500;
+  font-size: 0.66rem;
+  margin-top: 2px;
+}
+.wt-marco.wt-alcancado .wt-nome-marco {
+  color: var(--wt-pergaminho);
+}
+
+.wt-monstro {
+  position: absolute;
+  left: calc(var(--wt-px) * 9);
+  bottom: 52px;
+}
+.wt-monstro.wt-morcego {
+  bottom: calc(52px + var(--wt-px) * 6);
+}
+.wt-monstro .wt-sprite {
+  animation: wt-respirar 1.4s steps(2) infinite;
+}
+.wt-monstro.wt-morcego .wt-sprite {
+  animation: wt-voar-morcego 0.5s steps(2) infinite;
+}
+.wt-monstro.wt-apanhando {
+  animation: wt-sumir 1.5s ease-in forwards;
+}
+.wt-monstro.wt-apanhando .wt-sprite {
+  animation: wt-tremer 0.16s linear infinite, wt-piscar 0.32s steps(1) infinite;
+}
+.wt-faisca {
+  position: absolute;
+  left: -10px;
+  top: 30%;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  box-shadow: 0 0 0 4px var(--wt-ouro);
+  animation: wt-faiscar 0.5s steps(3) infinite;
+}
+.wt-bandeira-conquistada {
+  position: absolute;
+  left: calc(var(--wt-px) * 10);
+  bottom: 52px;
+  width: 3px;
+  height: 38px;
+  background: var(--wt-pedra-claro);
+  animation: wt-aparecer 0.5s steps(4) both;
+}
+.wt-bandeira-conquistada::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 2px;
+  width: 18px;
+  height: 12px;
+  background: var(--wt-ouro);
+  box-shadow: inset 0 -3px 0 var(--wt-ouro-escuro);
+}
+
+.wt-heroi {
+  position: absolute;
+  bottom: 48px;
+  transform: translateX(-50%);
+  transition: left 0.95s cubic-bezier(0.4, 0, 0.6, 1);
+}
+.wt-pernas-b {
+  opacity: 0;
+}
+.wt-lamina {
+  transform-origin: 12px 10px;
+  transform: rotate(8deg);
+}
+.wt-heroi.wt-andando .wt-sprite {
+  animation: wt-balanco 0.3s steps(2) infinite;
+}
+.wt-heroi.wt-andando .wt-pernas-a {
+  animation: wt-passo-a 0.3s steps(1) infinite;
+}
+.wt-heroi.wt-andando .wt-pernas-b {
+  animation: wt-passo-b 0.3s steps(1) infinite;
+}
+.wt-heroi.wt-lutando .wt-sprite {
+  animation: wt-avancar 0.5s ease-in-out infinite;
+}
+.wt-heroi.wt-lutando .wt-lamina {
+  animation: wt-golpe 0.5s ease-in-out infinite;
+}
+
+
+@keyframes wt-cintilar {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+@keyframes wt-balanco {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+@keyframes wt-passo-a {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes wt-passo-b {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+}
+@keyframes wt-golpe {
+  0% { transform: rotate(-20deg); }
+  45% { transform: rotate(85deg); }
+  100% { transform: rotate(-20deg); }
+}
+@keyframes wt-avancar {
+  0%, 100% { transform: translateX(0); }
+  45% { transform: translateX(8px); }
+}
+@keyframes wt-respirar {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.96); }
+}
+@keyframes wt-voar-morcego {
+  0% { transform: translateY(0) scaleY(1); }
+  100% { transform: translateY(-4px) scaleY(0.85); }
+}
+@keyframes wt-tremer {
+  0% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  100% { transform: translateX(-3px); }
+}
+@keyframes wt-piscar {
+  0% { filter: brightness(2.4); }
+  50% { filter: none; }
+}
+@keyframes wt-sumir {
+  0%, 72% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(14px); }
+}
+@keyframes wt-faiscar {
+  0% { transform: scale(0.3); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes wt-aparecer {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+@media (max-width: 640px) {
+  .wt-cena { --wt-px: 2.6px; height: 240px; }
+  .wt-castelo { width: 110px; }
+  .wt-trilha { left: 38px; right: 86px; }
+  .wt-nome-marco { font-size: 0.7rem; }
+  .wt-nome-marco small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wt-cena *, .wt-cena *::before, .wt-cena *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
