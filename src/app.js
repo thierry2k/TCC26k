@@ -1,10 +1,12 @@
 import 'dotenv/config'
 import express from 'express'
+import cors from 'cors'
 import swaggerJSDoc from 'swagger-jsdoc'
 import swaggerUi from 'swagger-ui-express'
 import usuariosRouter from './routes/usuarios.routes.js'
 import tarefasRouter from './routes/atividades.routes.js'
 import authRouter from './routes/auth.routes.js'
+
 const swaggerOptions = {
   swaggerDefinition: {
     openapi: '3.0.0',
@@ -25,15 +27,14 @@ const loggerAuditoria = (req, res, next) => {
 
 const app = express()
 
+app.use(cors())
 app.use(loggerAuditoria)
 app.use(express.json())
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerJSDoc(swaggerOptions)))
 
-console.log('REGISTRANDO ROTAS DE TAREFAS')
-
 app.use('/usuarios', usuariosRouter)
 app.use('/tarefas', tarefasRouter)
-
 app.use('/login', authRouter)
 
-app.listen(3000, () => console.log('Servidor rodando na porta 3000'))
+const PORT = process.env.PORT || 3000
+app.listen(PORT, () => console.log(`Servidor rodando na porta ${PORT}`))
