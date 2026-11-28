@@ -1,11 +1,12 @@
 import 'dotenv/config'
 import express from 'express'
+import cors from 'cors'
 import swaggerJSDoc from 'swagger-jsdoc'
 import swaggerUi from 'swagger-ui-express'
 import usuariosRouter from './routes/usuarios.routes.js'
 import tarefasRouter from './routes/atividades.routes.js'
 import authRouter from './routes/auth.routes.js'
-import rankingRouter from './routes/ranking.routes.js' // <--- NOVO
+import rankingRouter from './routes/ranking.routes.js'
 
 const swaggerOptions = {
   swaggerDefinition: {
@@ -27,6 +28,12 @@ const loggerAuditoria = (req, res, next) => {
 
 const app = express()
 
+app.use(cors({
+  origin: '*',
+  methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}))
+
 app.use(loggerAuditoria)
 app.use(express.json())
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerJSDoc(swaggerOptions)))
@@ -34,7 +41,7 @@ app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerJSDoc(swaggerOptions)))
 app.use('/usuarios', usuariosRouter)
 app.use('/tarefas', tarefasRouter)
 app.use('/login', authRouter)
-app.use('/ranking', rankingRouter) // <--- NOVO
+app.use('/ranking', rankingRouter)
 
-
-app.listen(3000, () => console.log('Servidor rodando na porta 3000'))
+const PORT = process.env.PORT || 3000
+app.listen(PORT, '0.0.0.0', () => console.log(`Servidor rodando na porta ${PORT}`))
