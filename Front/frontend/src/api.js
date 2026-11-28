@@ -1,5 +1,5 @@
-// Tudo que fala com o backend fica neste arquivo.
-const BASE = '/api'
+
+const BASE = import.meta.env.VITE_API_URL || '/api'
 const CHAVE_TOKEN = 'taskquest-token'
 const CHAVE_USUARIO = 'taskquest-usuario'
 
