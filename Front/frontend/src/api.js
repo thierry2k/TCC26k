@@ -1,5 +1,6 @@
 
-const BASE = import.meta.env.DEV ? '/api' : 'https://onrender.com'
+const BASE = import.meta.env.DEV ? '/api' : 'https://tcc26k.onrender.com'
+
 
 const CHAVE_TOKEN = 'taskquest-token'
 const CHAVE_USUARIO = 'taskquest-usuario'
