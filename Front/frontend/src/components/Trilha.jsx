@@ -2,15 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import { Heroi, Monstro } from './Sprites.jsx'
 import '../trilha.css'
 
-export const META_XP = 600
+export const META_XP = 300
 
 // Cada marco tem um monstro. Ele é derrotado quando o XP chega no valor do marco.
 const MARCOS = [
   { xp: 0, nome: 'Vila' },
-  { xp: 150, nome: 'Ponte', monstro: 'slime', inimigo: 'Slime' },
-  { xp: 300, nome: 'Mata', monstro: 'morcego', inimigo: 'Morcego' },
-  { xp: 450, nome: 'Serra', monstro: 'goblin', inimigo: 'Goblin' },
-  { xp: 600, nome: 'Castelo', monstro: 'cavaleiro', inimigo: 'Cavaleiro Negro' }
+  { xp: 50, nome: 'Ponte', monstro: 'slime', inimigo: 'Slime' },
+  { xp: 100, nome: 'Mata', monstro: 'morcego', inimigo: 'Morcego' },
+  { xp: 200, nome: 'Serra', monstro: 'goblin', inimigo: 'Goblin' },
+  { xp: 300, nome: 'Castelo', monstro: 'cavaleiro', inimigo: 'Cavaleiro Negro' }
 ]
 
 const dormir = (ms) => new Promise((resolver) => setTimeout(resolver, ms))
